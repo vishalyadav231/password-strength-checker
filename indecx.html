@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Strength Checker</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f2f2f2;
+  text-align: center;
+  padding-top: 100px;
+}
+.container {
+  background: white;
+  padding: 30px;
+  width: 350px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px gray;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+}
+#strength {
+  margin-top: 15px;
+  font-weight: bold;
+}
+.weak { color: red; }
+.medium { color: orange; }
+.strong { color: green; }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h2>Password Strength Checker</h2>
+  <input type="password" id="password" placeholder="Enter password" onkeyup="checkPassword()">
+  <div id="strength"></div>
+</div>
+
+<script>
+function checkPassword() {
+  let pwd = document.getElementById("password").value;
+  let strength = document.getElementById("strength");
+
+  let strong = /(?=.[a-z])(?=.[A-Z])(?=.[0-9])(?=.[@$!%*?&]).{8,}/;
+  let medium = /(?=.[a-z])(?=.[0-9]).{6,}/;
+
+  if (strong.test(pwd)) {
+    strength.innerHTML = "Strong Password";
+    strength.className = "strong";
+  } else if (medium.test(pwd)) {
+    strength.innerHTML = "Medium Password";
+    strength.className = "medium";
+  } else {
+    strength.innerHTML = "Weak Password";
+    strength.className = "weak";
+  }
+}
+</script>
+
+</body>
+</html>
